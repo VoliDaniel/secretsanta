@@ -40,19 +40,21 @@ const baseHints: BaseHint[] = [
     title: "Detective Mode",
     prompt: "A week in. Know your way to the coffee yet?",
     reveal:
-      "Whoever built this page left fingerprints. Find out where the code lives, and read the README."
+      "Your Santa has been keeping an eye on you. Scroll back through your Teams messages: someone left a 🎅 on one of them."
   },
   {
     id: 3,
     title: "Getting Warmer",
     prompt: "You've met a few faces by now...",
-    reveal: "Your Santa's first name has six letters. Start counting around the office."
+    reveal: "Here's a close-up of something on your Santa's desk. Find the desk it belongs to."
+    // TODO: add the cropped desk photo, e.g. image: { src: "/images/<file>", alt: "..." }
   },
   {
     id: 4,
     title: "Final Reveal",
     prompt: "One last hint before the big day.",
-    reveal: "Your Santa’s badge in hex: 0x18A93."
+    reveal:
+      "Whoever built this page left fingerprints. Find out where the code lives and read the README. Still stuck? Your Santa’s badge in hex: 0x18A93."
   }
 ];
 
