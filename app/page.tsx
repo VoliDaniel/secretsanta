@@ -65,7 +65,7 @@ const decemberAt8Copenhagen = (day: number) => new Date(Date.UTC(START_YEAR, 11,
 const UNLOCK_DATES: Record<number, Date> = {
   1: decemberAt8Copenhagen(1), // Tue 1/12 – first day
   2: decemberAt8Copenhagen(7), // Mon 7/12
-  3: decemberAt8Copenhagen(13), // Sun 13/12
+  3: decemberAt8Copenhagen(14), // Mon 14/12
   4: decemberAt8Copenhagen(17) // Thu 17/12 – final reveal
 };
 
