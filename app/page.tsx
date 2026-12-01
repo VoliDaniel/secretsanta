@@ -58,20 +58,25 @@ const baseHints: BaseHint[] = [
   }
 ];
 
-// Morten starts 1 December 2027. All clues revealed by 17 December (last workday before the holiday).
-const START_YEAR = 2027;
+// Morten starts 1 December 2026. All clues revealed by 17 December.
+const START_YEAR = 2026;
+// Clues open at 08:00 Copenhagen time. December is CET (UTC+1), so that is 07:00 UTC.
+const decemberAt8Copenhagen = (day: number) => new Date(Date.UTC(START_YEAR, 11, day, 7));
 const UNLOCK_DATES: Record<number, Date> = {
-  1: new Date(START_YEAR, 11, 1), // Wed 1/12 – first day
-  2: new Date(START_YEAR, 11, 7), // Tue 7/12
-  3: new Date(START_YEAR, 11, 13), // Mon 13/12
-  4: new Date(START_YEAR, 11, 17) // Fri 17/12 – final reveal
+  1: decemberAt8Copenhagen(1), // Tue 1/12 – first day
+  2: decemberAt8Copenhagen(7), // Mon 7/12
+  3: decemberAt8Copenhagen(13), // Sun 13/12
+  4: decemberAt8Copenhagen(17) // Thu 17/12 – final reveal
 };
 
 function formatUnlock(date: Date) {
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("en-GB", {
     weekday: "long",
     month: "short",
-    day: "numeric"
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Europe/Copenhagen"
   }).format(date);
 }
 
