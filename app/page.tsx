@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SparklesIcon } from "./sparkles-icon";
 
 type Hint = {
@@ -40,21 +40,21 @@ const baseHints: BaseHint[] = [
     title: "Detective Mode",
     prompt: "A week in. Know your way to the coffee yet?",
     reveal:
-      "Your Santa has been keeping an eye on you. Scroll back through your Teams messages: someone left a 🎅 on one of them."
+      "This calendar wasn't bought, it was built. Your Santa writes code for a living, so you can cross everyone else off the list."
   },
   {
     id: 3,
     title: "Getting Warmer",
     prompt: "You've met a few faces by now...",
-    reveal: "Here's a close-up of something on your Santa's desk. Find the desk it belongs to."
-    // TODO: add the cropped desk photo, e.g. image: { src: "/images/<file>", alt: "..." }
+    reveal:
+      "Every web page has a back room that only developers visit. Your Santa left a note in there."
   },
   {
     id: 4,
     title: "Final Reveal",
     prompt: "One last hint before the big day.",
     reveal:
-      "Whoever built this page left fingerprints. Find out where the code lives and read the README. Still stuck? Your Santa’s badge in hex: 0x18A93."
+      "Whoever built this page left fingerprints. Find out where the code lives and read the README. 0x18A93"
   }
 ];
 
@@ -198,6 +198,16 @@ export default function HomePage() {
       })),
     [availability, DEBUG_SHOW_ALL]
   );
+
+  // Clue 3 points here: a console note that only appears once clue 3 has unlocked.
+  useEffect(() => {
+    if (!DEBUG_SHOW_ALL && now < UNLOCK_DATES[3]) return;
+    console.log(
+      // Base64 for "Initials: D.T."
+      "%c🎅 You found the back room. One more lock: SW5pdGlhbHM6IEQuVC4=",
+      "font-size:16px;color:#db1b3a;font-weight:bold"
+    );
+  }, [now, DEBUG_SHOW_ALL]);
 
   const toggleScratch = (id: number) => {
     setScratchedIds((prev) => {
